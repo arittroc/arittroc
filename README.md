@@ -1,6 +1,6 @@
 # Hi there, I'm Arittro 👋
 
-I'm an MCA student and developer passionate about building scalable infrastructure, exploring AI automation, and designing applications with clean, minimal, Apple-inspired UI/UX.
+I'm an explorer and developer passionate about building scalable infrastructure, exploring AI automation, and designing applications with clean, minimal, Apple-inspired UI/UX.
 
 ### 🛠️ Tech Stack & Tools
 * **Cloud & DevOps:** Docker, Kubernetes (K3s), NGINX, Traefik, GitHub Actions
