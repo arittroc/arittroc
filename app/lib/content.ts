@@ -13,7 +13,7 @@ export const IDENTITY = {
   name: 'Arittro C.',
   brand: 'arittro',
   brandSuffix: '.c',
-  tagline: 'SaaS & Cloud Engineer',
+  tagline: 'Freelance Web Developer',
   email: 'work.arittroc@gmail.com',
   github: 'https://github.com/arittroc',
   linkedin: 'https://www.linkedin.com/in/arittroc',
@@ -33,15 +33,43 @@ export interface Project {
   /** lucide icon key, resolved inside ProjectsGrid */
   icon: 'radar' | 'scale' | 'home' | 'scan' | 'mountain';
   featured?: boolean;
+  context?: string;
 }
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'brooco',
+    title: 'Brooco',
+    context: 'Business-site demonstration',
+    summary: 'Bakery website with a searchable collection, product previews and an enquiry drawer that hands the selection to WhatsApp. The site does not process payments or confirm orders.',
+    stack: ['Next.js', 'TypeScript', 'CSS'],
+    githubUrl: 'https://github.com/arittroc/Brooco',
+    icon: 'home',
+  },
+  {
+    id: 'lusscibo',
+    title: 'Lusscibo',
+    context: 'Business-site demonstration',
+    summary: 'Restaurant website with a dedicated menu viewer, location information and phone reservation links. The reservation action opens a phone call.',
+    stack: ['Next.js', 'TypeScript', 'CSS'],
+    githubUrl: 'https://github.com/arittroc/Lusscibo',
+    icon: 'home',
+  },
+  {
+    id: 'consultancy',
+    title: 'Consultancy website',
+    context: 'Profile and appointment-flow demonstration',
+    summary: 'Professional profile and appointment workflow with a fictional browser preview for requests, approval, rescheduling and cancellation. Live integrations require configuration.',
+    stack: ['Next.js', 'TypeScript', 'Supabase'],
+    githubUrl: 'https://github.com/arittroc/llb_consultancy',
+    icon: 'scale',
+  },
   {
     id: 'ledgerzero',
     title: 'LedgerZero',
     summary:
       'B2B SaaS system for automated bank reconciliation pipelines — ingests statements, matches ledger entries, and flags exceptions with full audit trails.',
-    stack: ['TypeScript', 'PostgreSQL', 'Kafka', 'Temporal'],
+    stack: ['Next.js', 'Prisma', 'PostgreSQL'],
     githubUrl: 'https://github.com/arittroc/LedgerZero',
     liveUrl: 'https://ledger-zero.vercel.app/',
     icon: 'scale',
@@ -81,7 +109,7 @@ export const PROJECTS: Project[] = [
     title: 'ReleasePilot',
     summary:
       'Cloud-native incident response platform monitoring infrastructure health — automated runbooks, on-call escalation, and real-time service topology.',
-    stack: ['Go', 'Kubernetes', 'React', 'Grafana'],
+    stack: ['Node.js', 'Kubernetes', 'React'],
     githubUrl: 'https://github.com/arittroc/release-pilot',
     liveUrl: 'https://releasepilot.dev',
     icon: 'radar',
@@ -104,7 +132,7 @@ export const EXPERTISE: ExpertiseArea[] = [
     id: 'cloud',
     title: 'Cloud Setups',
     description:
-      'Production-grade cloud architecture from VPC design to zero-downtime delivery.',
+      'Cloud setup, deployment configuration and checks for the agreed hosting environment.',
     icon: 'cloud',
     points: ['CI/CD pipelines', 'Blue-green deploys', 'Cost-aware scaling'],
   },
@@ -112,7 +140,7 @@ export const EXPERTISE: ExpertiseArea[] = [
     id: 'homelab',
     title: 'Home-Server Management',
     description:
-      'Years of extensive self-hosted operations — a live lab for everything I ship.',
+      'Self-hosted project environments for deployment and server-management practice.',
     icon: 'server',
     points: ['k3s clusters', 'NGINX reverse proxies', 'Uptime monitoring'],
   },
@@ -120,7 +148,7 @@ export const EXPERTISE: ExpertiseArea[] = [
     id: 'data',
     title: 'Data Normalization',
     description:
-      'Scalable relational schemas that stay fast and truthful as products grow.',
+      'Relational schemas, migrations and query design for web applications.',
     icon: 'database',
     points: ['Schema design', 'Migration pipelines', 'Query optimization'],
   },
@@ -128,22 +156,22 @@ export const EXPERTISE: ExpertiseArea[] = [
     id: 'ai',
     title: 'AI Logic Gates',
     description:
-      'Complex automated decision flows where LLM judgment meets deterministic guardrails.',
+      'Application workflows that combine API integrations and explicit decision rules.',
     icon: 'workflow',
     points: ['Agentic workflows', 'n8n orchestration', 'LLM routing & evals'],
   },
 ];
 
 export interface Milestone {
-  year: string;
+  step: string;
   label: string;
 }
 
 export const MILESTONES: Milestone[] = [
-  { year: '2023', label: 'First production deploys' },
-  { year: '2024', label: 'Home-lab k3s cluster' },
-  { year: '2025', label: 'Data platform & AI automation work' },
-  { year: '2026', label: 'Independent SaaS engineering' },
+  { step: 'Scope', label: 'Agree the task, price and acceptance checks' },
+  { step: 'Build', label: 'Work within the agreed scope' },
+  { step: 'Check', label: 'Review the result against those checks' },
+  { step: 'Handover', label: 'Document changes and access' },
 ];
 
 /* ── Blog ─────────────────────────────────────────────────────── */
@@ -215,7 +243,8 @@ export async function getPosts(): Promise<BlogPost[]> {
       /* fall through to seed content */
     }
   }
-  return SEED_POSTS;
+  // Seed entries are layout examples, not published articles.
+  return [];
 }
 
 /* ── Demo form ────────────────────────────────────────────────── */

@@ -59,6 +59,7 @@ function PostCard({ post }: { post: BlogPost }) {
 
 export default async function BlogFeed() {
   const posts = await getPosts();
+  if (!posts.length) return null;
 
   return (
     <div className="scroll-mt-28">

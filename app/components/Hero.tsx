@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, FolderOpen } from 'lucide-react';
-import { openDemoModal } from '@/lib/demo-modal-store';
+import { IDENTITY } from '@/lib/content';
 
 const container: Variants = {
   hidden: {},
@@ -32,34 +32,35 @@ export default function Hero() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
           </span>
-          Open for Q3 2026 engagements
+          Freelance web developer in Kolkata, India
         </motion.span>
 
         <motion.h1
           variants={item}
           className="font-display text-5xl md:text-8xl font-bold tracking-tight leading-[1.05] mb-6"
         >
-          Ideas shipped as
+          Websites, fixes
           <br />
-          <span className="text-gradient">production SaaS.</span>
+          <span className="text-gradient">and deployments.</span>
         </motion.h1>
 
         <motion.p
           variants={item}
           className="font-body text-lg md:text-2xl text-muted-foreground font-normal max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          I design, build, and operate cloud platforms end to end — distributed
-          systems, data pipelines, and AI automation that hold up in production.
+          I build business websites and web apps, fix defined problems, and
+          connect hosting, domains and SSL. Send me the URL and what you need;
+          we&apos;ll agree the scope, fixed price and delivery date first.
         </motion.p>
 
         <motion.div variants={item} className="flex flex-wrap items-center justify-center gap-3 mb-8">
-          <button
-            onClick={openDemoModal}
+          <a
+            href={`mailto:${IDENTITY.email}?subject=Website%20project`}
             className="glass-button font-body px-7 py-3.5 rounded-full font-semibold flex items-center gap-2 group"
           >
-            Book a Demo
+            Email your project
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </a>
           <Link
             href="#projects"
             className="glass-panel font-body px-7 py-3.5 rounded-full font-semibold flex items-center gap-2 hover:border-accent/30 transition-colors"

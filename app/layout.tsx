@@ -16,8 +16,8 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Arittro Chowdhury | SaaS & Cloud Engineer",
-  description: "Freelance SaaS Developer & Cloud Architect portfolio.",
+  title: "Arittro Chowdhury | Freelance Web Developer in Kolkata",
+  description: "Business websites, defined bug fixes, web apps and deployments. Explore project examples and email Arittro to agree a scope and fixed quote.",
 };
 
 export default function RootLayout({

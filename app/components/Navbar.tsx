@@ -6,12 +6,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Mail, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { IDENTITY } from '@/lib/content';
-import { openDemoModal } from '@/lib/demo-modal-store';
 
 const NAV_LINKS = [
+  { label: 'Services', href: '#services' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Blog', href: '#blog' },
+  { label: 'Approach', href: '#experience' },
 ];
 
 const CONNECT_ACTIONS = [
@@ -137,13 +136,13 @@ export default function Navbar() {
 
         {/* Right interaction area */}
         <div className="flex items-center gap-2">
-          <button
-            onClick={openDemoModal}
+          <a
+            href={`mailto:${IDENTITY.email}?subject=Website%20project`}
             className="glass-button font-body px-4 md:px-5 py-2 rounded-full text-sm font-semibold flex items-center gap-2 group"
           >
-            Book a Demo
+            Email me
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </a>
           <button
             onClick={() => setMobileOpen((v) => !v)}
             aria-label="Toggle menu"
