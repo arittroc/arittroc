@@ -44,6 +44,7 @@ export const PROJECTS: Project[] = [
     summary: 'Bakery website with a searchable collection, product previews and an enquiry drawer that hands the selection to WhatsApp. The site does not process payments or confirm orders.',
     stack: ['Next.js', 'TypeScript', 'CSS'],
     githubUrl: 'https://github.com/arittroc/Brooco',
+    liveUrl: 'https://arittroc-brooco.vercel.app/',
     icon: 'home',
   },
   {
@@ -53,6 +54,7 @@ export const PROJECTS: Project[] = [
     summary: 'Restaurant website with a dedicated menu viewer, location information and phone reservation links. The reservation action opens a phone call.',
     stack: ['Next.js', 'TypeScript', 'CSS'],
     githubUrl: 'https://github.com/arittroc/Lusscibo',
+    liveUrl: 'https://arittroc-lusscibo.vercel.app/',
     icon: 'home',
   },
   {
