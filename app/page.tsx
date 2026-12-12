@@ -6,6 +6,7 @@ import ExperienceTimeline from "@/components/ExperienceTimeline";
 import BlogFeed from "@/components/BlogFeed";
 import DemoModal from "@/components/DemoModal";
 import Footer from "@/components/Footer";
+import Services from "@/components/Services";
 
 export default function Home() {
   return (
@@ -19,6 +20,10 @@ export default function Home() {
       <TechMarquee />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-32">
+        <section id="services">
+          <Services />
+        </section>
+
         <section id="projects">
           <ProjectsGrid />
         </section>

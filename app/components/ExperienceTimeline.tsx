@@ -54,14 +54,14 @@ export default function ExperienceTimeline() {
     <div className="scroll-mt-28">
       <div className="mb-14 max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent mb-4">
-          Track record
+          How I work
         </p>
         <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4">
-          Three Years, Full Stack to Bare Metal
+          From a clear scope to a checked result
         </h2>
         <p className="font-body text-lg text-muted-foreground">
-          Seasoned across the whole delivery surface — from racking home-lab
-          hardware to orchestrating AI decision systems in the cloud.
+          Web development and server setup, with the task and acceptance checks
+          agreed before work starts.
         </p>
       </div>
 
@@ -85,16 +85,15 @@ export default function ExperienceTimeline() {
             }}
           />
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground relative z-10">
-            Since 2023
+            The working agreement
           </p>
           <div className="relative z-10">
             <div className="font-display text-7xl md:text-8xl font-extrabold tracking-tight text-gradient leading-none mb-4">
-              3+ yrs
+              One scope.
             </div>
             <p className="font-body text-muted-foreground leading-relaxed max-w-md">
-              of executing cloud setups, running extensive home-server fleets,
-              designing scalable data normalization schemes, and wiring complex
-              automated AI logic gates into real products.
+              A written task, a fixed quote and clear acceptance checks. Any extra
+              work is discussed before it becomes part of the project.
             </p>
           </div>
         </motion.div>
@@ -113,10 +112,10 @@ export default function ExperienceTimeline() {
             <div className="absolute left-0 right-0 top-[7px] h-px bg-gradient-to-r from-primary/10 via-accent/40 to-primary/10" />
             <ol className="relative grid grid-cols-2 sm:grid-cols-4 gap-y-8">
               {MILESTONES.map((m) => (
-                <li key={m.year} className="flex flex-col items-start pr-4">
+                <li key={m.step} className="flex flex-col items-start pr-4">
                   <span className="w-[15px] h-[15px] rounded-full bg-background border-2 border-accent shadow-[0_0_12px_rgba(142,45,226,0.45)] mb-4" />
                   <span className="font-mono text-sm font-semibold text-primary mb-1">
-                    {m.year}
+                    {m.step}
                   </span>
                   <span className="font-body text-xs text-muted-foreground leading-snug">
                     {m.label}

@@ -71,6 +71,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <h3 className="font-display text-2xl font-bold tracking-tight mb-3 group-hover:text-primary transition-colors">
           {project.title}
         </h3>
+        {project.context && (
+          <p className="font-body text-xs text-primary mb-3">{project.context}</p>
+        )}
         <p className="font-body text-muted-foreground leading-relaxed text-sm max-w-prose">
           {project.summary}
         </p>
@@ -95,14 +98,14 @@ export default function ProjectsGrid() {
     <div className="scroll-mt-28">
       <div className="mb-14 max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-accent mb-4">
-          Case studies
+          Project examples
         </p>
         <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4">
           Selected Work
         </h2>
         <p className="font-body text-lg text-muted-foreground">
-          Production-tier platforms — each one designed, shipped, and operated
-          end to end.
+          Explore business-site demonstrations, web apps and infrastructure
+          projects. Each example links to its source code.
         </p>
       </div>
 
