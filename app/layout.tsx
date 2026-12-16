@@ -27,7 +27,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}>
-      <body className="antialiased font-body bg-[#FAFAFA] text-[#17102B]">
+      <body className="antialiased font-body">
         {children}
       </body>
     </html>

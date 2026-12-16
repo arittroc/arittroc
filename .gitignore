@@ -49,3 +49,4 @@ notes/
 
 # agent operational directives (local-only, never committed)
 claude.md
+/work/
