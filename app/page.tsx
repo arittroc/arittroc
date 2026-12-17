@@ -1,10 +1,11 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import BlogFeed from "@/components/BlogFeed";
-import PortfolioMotion from "@/components/PortfolioMotion";
+import PortfolioShell from "@/components/PortfolioShell";
 import ProjectCarousel from "@/components/ProjectCarousel";
 import QuoteForm from "@/components/QuoteForm";
+import TechText from "@/components/react-bits/TechText";
 import { IDENTITY, PROJECTS } from "@/lib/content";
-import "./portfolio.css";
 
 const ascentId = "atmospheric-altitude-ascent";
 
@@ -29,25 +30,15 @@ export default function Home() {
   });
 
   return (
-    <div className="portfolio">
-      <PortfolioMotion />
-      <a className="portfolio-skip" href="#main">Skip to content</a>
-      <header className="portfolio-header">
-        <div className="portfolio-shell portfolio-nav">
-          <a className="portfolio-mark" href="#top" aria-label="Arittro, home">arittro<span>.c</span></a>
-          <nav aria-label="Portfolio">
-            <a href="#projects">Work</a>
-            <a href="#experience">About</a>
-            <a href="#contact" className="portfolio-nav-cta">Contact <ArrowUpRight size={15} aria-hidden="true" /></a>
-          </nav>
-        </div>
-      </header>
-      <main id="main">
+    <PortfolioShell>
         <section id="top" className="portfolio-stage portfolio-dark" aria-labelledby="portfolio-title">
           <div className="portfolio-shell portfolio-stage-layout">
             <div className="portfolio-intro">
               <p className="portfolio-role">Independent web developer</p>
-              <h1 id="portfolio-title">Arittro<br />{" "}Chowdhury<span>.</span></h1>
+              <h1 id="portfolio-title" aria-label="Arittro Chowdhury.">
+                <TechText text="Arittro" fontSize="inherit" align="left" />
+                <TechText text="Chowdhury." fontSize="inherit" align="left" />
+              </h1>
               <p>I build business websites and full-stack applications, from the first screen to deployment.</p>
               <a className="portfolio-stage-link" href="#projects">Explore selected work <ArrowDown size={17} aria-hidden="true" /></a>
             </div>
@@ -58,7 +49,7 @@ export default function Home() {
         <section id="projects" className="portfolio-shell portfolio-section" aria-labelledby="work-title">
           <div className="portfolio-heading">
             <h2 id="work-title">Selected Work</h2>
-            <p>Business websites, web apps and infrastructure projects.</p>
+            <Link className="portfolio-detail-link" href="/works">See all project details <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
           <div className="portfolio-work-grid">
             {selectedWork.map((project) => {
@@ -78,6 +69,7 @@ export default function Home() {
                       {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
                     </ul>
                     <div className="portfolio-project-links">
+                      <Link href={`/works#${project.id}`}>Details <ArrowUpRight size={15} aria-hidden="true" /></Link>
                       {project.liveUrl && <a href={project.liveUrl}>View project <ArrowUpRight size={15} aria-hidden="true" /></a>}
                       {project.githubUrl && <a href={project.githubUrl}>Source <ArrowUpRight size={15} aria-hidden="true" /></a>}
                     </div>
@@ -116,13 +108,6 @@ export default function Home() {
             <QuoteForm hasWebhook={Boolean(process.env.NEXT_PUBLIC_DEMO_WEBHOOK_URL)} />
           </div>
         </section>
-      </main>
-      <footer className="portfolio-dark">
-        <div className="portfolio-shell portfolio-footer">
-          <a className="portfolio-mark" href="#top">arittro<span>.c</span></a>
-          <div><a href={IDENTITY.github}>GitHub</a><a href={IDENTITY.linkedin}>LinkedIn</a></div>
-        </div>
-      </footer>
-    </div>
+    </PortfolioShell>
   );
 }
