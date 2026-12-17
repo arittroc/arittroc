@@ -1,0 +1,25 @@
+.tech-text {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tech-text-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.tech-text[data-ready] .tech-text-canvas { visibility: visible; }
+.tech-text[data-ready] .tech-text-fallback { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-text[data-ready] .tech-text-canvas { visibility: hidden; }
+  .tech-text[data-ready] .tech-text-fallback { visibility: visible; }
+}
