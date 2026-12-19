@@ -5,6 +5,7 @@ import PortfolioShell from "@/components/PortfolioShell";
 import ProjectCarousel from "@/components/ProjectCarousel";
 import QuoteForm from "@/components/QuoteForm";
 import TechText from "@/components/react-bits/TechText";
+import TechMarquee from "@/components/TechMarquee";
 import { IDENTITY, PROJECTS } from "@/lib/content";
 
 const ascentId = "atmospheric-altitude-ascent";
@@ -45,6 +46,8 @@ export default function Home() {
             <ProjectCarousel projects={projects} />
           </div>
         </section>
+
+        <TechMarquee />
 
         <section id="projects" className="portfolio-shell portfolio-section" aria-labelledby="work-title">
           <div className="portfolio-heading">
